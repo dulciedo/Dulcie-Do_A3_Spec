@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Everyday Trace</title>
+    <meta
+      name="description"
+      content="Everyday Trace: how greenhouse gas emissions are connected to the food we eat, the ways we travel and the waste we produce."
+    />
+
+    <!-- Neue Haas Grotesk Display Pro (Adobe Fonts, cùng web project với game.html) -->
+    <link rel="stylesheet" href="https://use.typekit.net/wey3gcq.css" />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="integration.css" />
+  </head>
+
+  <body>
+    <!-- ============ THANH TRÊN CÙNG (luôn hiện) ============ -->
+    <header class="site-header">
+      <a class="logo" href="#home" aria-label="Everyday Trace, back to top">ET</a>
+      <!-- 1 nút duy nhất: 3 gạch biến thành dấu X khi mở menu (và ngược lại), giống menu bản điện thoại của portfolio -->
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+
+    <!-- ============ MENU TOÀN MÀN HÌNH ============ -->
+    <nav id="site-menu" class="menu" aria-label="Main" aria-hidden="true">
+      <div class="menu-credit">
+        <p>
+          This project was created by <em>Thang Long bam Sai Gon bac</em> as part of COMM2754 - Digital Media
+          Specialisation 1
+        </p>
+        <p>Semester 3, 2026</p>
+        <p>School of Communication and Design, RMIT University Vietnam</p>
+      </div>
+
+      <ul class="menu-list">
+        <li style="--i: 0"><a href="#abstract" data-section="abstract">abstract</a></li>
+        <li style="--i: 1"><a href="#plate" data-section="plate food">food</a></li>
+        <!-- Phần của các thành viên khác: chưa có nên để xám, không bấm được -->
+        <li style="--i: 2"><span class="is-disabled" aria-disabled="true">transport</span></li>
+        <li style="--i: 3"><a href="#waste" data-section="waste">waste</a></li>
+        <li style="--i: 4"><span class="is-disabled" aria-disabled="true">solutions</span></li>
+        <li style="--i: 5"><a href="#take-action" data-section="take-action">take action</a></li>
+        <li style="--i: 6"><a href="#about" data-section="about">about us</a></li>
+      </ul>
+    </nav>
+
+    <!-- Cả trang là 1 dải đen liền. Màu chỉ có ở: nền trang mở đầu, dải xanh dưới phần abstract,
+         và quầng màu bên trái phần take action / about us. Bố cục dùng lưới 8 cột (xem .grid trong site.css). -->
+    <main>
+      <!-- ============ 1. TRANG MỞ ĐẦU ============ -->
+      <section id="home" class="hero">
+        <!-- Chữ trượt lên từ dưới một khung che khi trang vừa mở -->
+        <h1><span class="hero-line">Everyday Trace</span></h1>
+      </section>
+
+      <!-- ============ 2. ABSTRACT + SDG 13 ============ -->
+      <section id="abstract" class="abstract grid">
+        <div class="abstract-text">
+          <p class="reveal">
+            Climate change can feel like a distant problem, happening somewhere else or at some point in the future.
+            Inspired by Leonardo DiCaprio’s words on this sense of distance, our project responds to SDG 13: Climate
+            Action by exploring how greenhouse gas emissions are connected to everyday life.
+          </p>
+          <p class="reveal" style="--d: 150ms">
+            Through interactive visual experiences, the project looks at the food we eat, the ways we travel and the
+            waste we produce. By making these connections more visible, we invite viewers to rethink familiar choices
+            and explore ways to reduce emissions.
+          </p>
+        </div>
+
+        <!-- Ảnh nằm trong 1 khung: trình duyệt theo dõi khung (luôn thấy được) để biết lúc cuộn tới,
+             còn hiệu ứng kéo rèm áp lên ảnh bên trong -->
+        <div class="abstract-photo reveal reveal-wipe" style="--d: 100ms">
+          <img
+            src="images/dicaprio-un-2014.jpg"
+            alt="Leonardo DiCaprio speaking at the podium of the United Nations Climate Summit in 2014"
+            width="1296"
+            height="730"
+          />
+        </div>
+        <blockquote class="abstract-quote reveal" style="--d: 350ms">
+          <p>
+            “I believe humankind has looked at climate change in that same way: as if it were a fiction, happening to
+            someone else’s planet.”
+          </p>
+        </blockquote>
+
+        <img
+          class="abstract-sdg reveal reveal-scale"
+          src="images/sdg-13-climate-action.png"
+          alt="UN Sustainable Development Goal 13: Climate Action icon"
+          width="1500"
+          height="1500"
+        />
+        <p class="caption caption-sdg reveal" style="--d: 250ms">SDG 13: Climate Action</p>
+        <p class="caption caption-quote reveal" style="--d: 500ms">Leonardo DiCaprio (2014)</p>
+      </section>
+
+      <!-- Dải xanh cobalt dọc nối tiếp đáy phần abstract rồi chìm dần vào đen -->
+      <div class="blue-band" aria-hidden="true"></div>
+
+      <!-- ============ 3. FOOD: trò chơi (game.html, nhúng bằng iframe để code game giữ nguyên) ============ -->
+      <!-- ============ 3a. THÔNG TIN TRƯỚC TRÒ CHƠI ============
+           Tiêu đề lớn + 3 con số. Con số đầu tiên màu cam (điểm nhấn). -->
+      <section id="plate" class="plate grid">
+        <h2 class="plate-title reveal">Every meal leaves a trace long before it reaches the plate.</h2>
+
+        <!-- data-count: số đích để chạy số từ 0 lên khi cuộn tới (site.js). Nút ↗ mở trang nguồn. -->
+        <div class="stat stat-accent reveal" style="--d: 0ms">
+          <p class="stat-number">
+            <span data-count="26">26</span>%<a
+              class="stat-source"
+              href="https://ourworldindata.org/food-ghg-emissions"
+              target="_blank"
+              rel="noopener"
+              aria-label="Source: Our World in Data"
+              ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 10.5l5-5M6.5 5.5h4v4" /></svg
+            ></a>
+          </p>
+          <p class="stat-label">of global greenhouse gas emissions come from food.</p>
+        </div>
+        <div class="stat reveal" style="--d: 150ms">
+          <p class="stat-number">
+            <span data-count="24">24</span>%<a
+              class="stat-source"
+              href="https://ourworldindata.org/food-ghg-emissions"
+              target="_blank"
+              rel="noopener"
+              aria-label="Source: Our World in Data"
+              ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 10.5l5-5M6.5 5.5h4v4" /></svg
+            ></a>
+          </p>
+          <p class="stat-label">
+            of food’s emissions come from land use, including land-use change, cultivated organic soils and savannah
+            burning.
+          </p>
+        </div>
+        <div class="stat reveal" style="--d: 300ms">
+          <p class="stat-number">
+            <span data-count="100">100</span><span class="stat-unit">times</span
+            ><a
+              class="stat-source"
+              href="https://ourworldindata.org/grapher/food-emissions-supply-chain"
+              target="_blank"
+              rel="noopener"
+              aria-label="Source: Our World in Data"
+              ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 10.5l5-5M6.5 5.5h4v4" /></svg
+            ></a>
+          </p>
+          <p class="stat-label">more greenhouse gas is released by 1&nbsp;kg of beef than by 1&nbsp;kg of peas.</p>
+        </div>
+      </section>
+
+      <section id="food" class="food">
+        <iframe
+          src="game.html"
+          title="How Much Is on Your Plate? Food emissions game"
+          loading="lazy"
+          allowtransparency="true"
+        ></iframe>
+      </section>
+
+      <!-- Bài waste được nhúng riêng để giữ nguyên trò chơi food. -->
+      <section id="waste" class="waste-section" aria-label="Waste interactive experience">
+        <iframe src="../waste.html" title="Waste interactive experience" loading="lazy"></iframe>
+        <a class="waste-continue" href="#take-action">Continue ↓</a>
+      </section>
+
+      <!-- Take action + About us dùng chung 1 nền (images/closing-gradient.webp) để quầng màu chạy liền qua 2 phần -->
+      <div class="closing">
+        <!-- ============ 4. TAKE ACTION ============ -->
+        <section id="take-action" class="take-action grid">
+          <p class="cta-text reveal">
+            Climate action can begin with the choices we make every day. Choose lower-emission ways to travel, make
+            informed decisions about the food you eat and reduce the waste you produce.
+            <strong class="cta-accent"
+              >Every choice is an opportunity to help reduce greenhouse gas emissions and contribute to a more
+              sustainable future.</strong
+            >
+          </p>
+        </section>
+
+        <!-- ============ 5. ABOUT US ============ -->
+        <section id="about" class="about grid">
+          <h2 class="reveal">About Us</h2>
+          <p class="about-group reveal" style="--d: 150ms"><em>Thang Long bam Sai Gon bac</em></p>
+          <p class="about-course reveal" style="--d: 250ms">COMM2754 - Digital Media Specialisation 1</p>
+
+          <ol class="team">
+            <li class="reveal" style="--d: 0ms"><span class="num">[01]</span><span>Nguyen Phuong Linh</span><span class="team-id">s4135042</span></li>
+            <li class="reveal" style="--d: 120ms"><span class="num">[02]</span><span>Do Minh Anh</span><span class="team-id">s4128616</span></li>
+            <li class="reveal" style="--d: 240ms"><span class="num">[03]</span><span>Pham Nam Phuong</span><span class="team-id">s4138481</span></li>
+            <li class="reveal" style="--d: 360ms"><span class="num">[04]</span><span>Nguyen Nghia Dung</span><span class="team-id">s4113869</span></li>
+          </ol>
+        </section>
+      </div>
+    </main>
+
+    <!-- Bật / tắt nhạc nền generative (ambient.js): góc dưới bên phải, mặc định bật -->
+    <button class="sound-toggle" type="button" aria-pressed="true">Sound on</button>
+
+    <script src="libraries/tone.js"></script>
+    <script src="ambient.js"></script>
+    <script src="chart-sound.js"></script>
+    <script src="sfx.js"></script>
+    <script src="site.js"></script>
+    <script src="integration.js"></script>
+  </body>
+</html>

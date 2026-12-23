@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>How Much Is on Your Plate?</title>
+
+    <link rel="stylesheet" type="text/css" href="style.css?v=3" />
+
+    <!-- Khi được nhúng trong trang Everyday Trace (iframe), nền trò chơi trong suốt để nền của trang chạy liền qua.
+         Mở riêng game.html thì vẫn giữ nền gốc. -->
+    <script>
+      if (window.self !== window.top) document.documentElement.classList.add("is-embedded");
+
+      function scrollHost(dy) {
+        if (window.self !== window.top) window.parent.postMessage({ type: "et-scroll", dy: dy }, "*");
+      }
+      // Vuốt nhanh rồi thả tay: trang ngoài trôi tiếp một đoạn rồi dừng (quán tính)
+      function flingHost(velocity) {
+        if (window.self !== window.top) window.parent.postMessage({ type: "et-fling", velocity: velocity }, "*");
+      }
+
+      // Báo cho trang ngoài khi người xem bấm / chạm / gõ phím trong trò chơi, để nhạc nền được phép phát
+      ["pointerup", "keydown"].forEach(function (type) {
+        window.addEventListener(type, function () {
+          if (window.self !== window.top) window.parent.postMessage({ type: "et-gesture" }, "*");
+        }, true);
+      });
+
+      // Bấm nút trong trò chơi → trang ngoài phát tiếng bong bóng
+      // (dùng pointerdown vì nút bị ẩn ngay khi nhấn, "click" sẽ không kịp xảy ra)
+      window.addEventListener("pointerdown", function (event) {
+        if (window.self !== window.top && event.target.closest && event.target.closest("button"))
+          window.parent.postMessage({ type: "et-sfx", name: "button" }, "*");
+      }, true);
+
+      // Lăn chuột / trackpad: chặn cuộn mặc định trong iframe rồi tự cuộn trang ngoài
+      window.addEventListener(
+        "wheel",
+        function (event) {
+          if (window.self === window.top || event.ctrlKey) return; // giữ nguyên thao tác zoom (Ctrl + lăn)
+          event.preventDefault();
+          let unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
+          scrollHost(event.deltaY * unit);
+        },
+        { passive: false },
+      );
+    </script>
+
+    <!-- Neue Haas Grotesk Display Pro được tải từ Adobe Fonts project wey3gcq. -->
+    <link rel="stylesheet" href="https://use.typekit.net/wey3gcq.css" />
+
+    <!-- Thư viện: p5 (vẽ) và Matter.js (vật lý rơi) -->
+    <script src="libraries/p5.min.js"></script>
+    <script src="libraries/matter.min.js"></script>
+  </head>
+
+  <body class="screen-game">
+    <!-- Thứ tự quan trọng: data.js và gravityfall.js phải có trước sketch.js -->
+    <script src="data.js?v=2"></script>
+    <script src="gravityfall.js?v=5"></script>
+    <script src="sketch.js?v=8"></script>
+
+    <div id="scene">
+      <!-- p5 tự gắn <canvas> vào #scene (xem setup() trong sketch.js) -->
+
+      <!-- ============ MÀN 1: TRÒ CHƠI ============ -->
+      <header id="game-head" class="for-game">
+        <!-- sketch.js điền tên 2 món ăn vào đây -->
+        <h1 id="game-title"></h1>
+        <p id="game-sub"></p>
+      </header>
+
+      <div id="game-buttons" class="for-game">
+        <!-- Lock in: đen lúc đầu → ngà khi đã chỉnh kích thước → cam khi rê chuột (xem style.css) -->
+        <button id="btn-lock" class="btn btn-main" type="button">Lock in</button>
+        <button id="btn-explore" class="btn btn-main is-ready" type="button">Explore food emissions</button>
+        <!-- Try another pair: chơi lại với cặp món mới -->
+        <button id="btn-again" class="btn btn-main" type="button">Try another pair</button>
+      </div>
+
+      <!-- ============ MÀN 2: KHÁM PHÁ ============ -->
+      <header id="explore-head" class="for-explore">
+        <!-- 2 câu tách riêng: màn rộng thì nằm trên 1 dòng, thiếu chỗ thì xuống dòng đúng giữa 2 câu -->
+        <p id="explore-hint">
+          <span class="sentence">This is what 1&nbsp;kg of food leaves behind.</span>
+          <span class="sentence"><strong>Click a food</strong> to release what it emits.</span>
+        </p>
+        <div class="explore-buttons">
+          <button
+            id="btn-restart"
+            class="btn-icon btn-restart"
+            type="button"
+            aria-label="Play again"
+            title="Play again"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6.6 11 A5.7 5.7 0 1 0 9 8.1" />
+              <path d="M10.95 5.25 L9 8.1 L12.15 9.45" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Thẻ thông tin khi rê chuột vào 1 món ăn (sketch.js điền nội dung) -->
+      <aside id="card" class="is-hidden" aria-live="polite">
+        <!-- Trên trái: tên, tỉ lệ khí, ghi chú -->
+        <div class="card-text">
+          <h2 id="card-name"></h2>
+          <p id="card-gas"></p>
+          <p id="card-note"></p>
+        </div>
+        <!-- Trên phải: cột màu = các khâu, cột tối = phần bị thất thoát -->
+        <div class="card-bars" aria-hidden="true">
+          <div id="card-bar-stages" class="bar-stack"></div>
+          <div class="bar-track"><div id="card-bar-loss" class="bar-loss"></div></div>
+        </div>
+        <!-- Hàng dưới: số lớn ở góc dưới trái, chú thích màu (2 dòng) nằm bên phải, không đè lên số -->
+        <div class="card-foot">
+          <p class="card-value">
+            <span id="card-total"></span>
+            <span class="card-unit">kg CO<sub>2</sub>e<br />per kg</span>
+          </p>
+          <p id="card-legend"></p>
+        </div>
+      </aside>
+    </div>
+  </body>
+</html>

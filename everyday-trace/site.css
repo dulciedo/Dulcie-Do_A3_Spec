@@ -1,0 +1,879 @@
+/* ======================= EVERYDAY TRACE: TRANG CHÍNH =======================
+   Màu và font dùng chung với trò chơi (style.css). */
+:root {
+  --ivory: #f4f1ec;
+  --aether: #7ec0e3;
+  --midnight: #0a0e58;
+  --orange: #fd4e17;
+  --cobalt: #0d39a4;
+  --black: #020202;
+  --grey: #5c5c5c; /* mục menu chưa có */
+
+  --font-display: "neue-haas-grotesk-display", "Neue Haas Grotesk Display Pro", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Reckless", Georgia, "Times New Roman", serif;
+
+  /* LƯỚI 8 CỘT (theo Grid Exploration): lề 2 bên + 8 cột bằng nhau + khe giữa các cột */
+  --columns: 8;
+  --margin: clamp(1.1rem, 2.6vw, 2.4rem);
+  --gutter: clamp(0.75rem, 1.6vw, 1.5rem);
+  --text-xs: 0.8rem; /* chú thích, dòng nhóm/môn học, dòng giới thiệu trong menu */
+  --text-body: clamp(0.95rem, 1.05vw, 1.1rem); /* đoạn văn, chú thích con số */
+  --text-lead: clamp(1.2rem, 1.9vw, 1.7rem); /* câu nói DiCaprio, đoạn CTA, tên thành viên */
+  --text-h2: clamp(2.4rem, 5vw, 4.6rem); /* tiêu đề phần: "Every meal…", "About Us" */
+  --text-number: clamp(4.2rem, 8.5vw, 8rem); /* 3 con số lớn */
+  --medium-stroke: 0.018em currentColor;
+
+  --header-h: 64px; /* chiều cao thanh trên cùng */
+  --corner: clamp(0.85rem, 1.4vw, 1.25rem); /* logo và nút menu nằm sát góc màn hình */
+}
+
+/* Reckless: bản trial trong fonts/ (xem fonts/README.txt) */
+@font-face {
+  font-family: "Reckless";
+  src: url("fonts/RecklessStandardS-TRIAL-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Reckless";
+  src: url("fonts/RecklessStandardS-TRIAL-RegularItalic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ======================= CHUNG ======================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--black);
+}
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--ivory);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+}
+
+body.menu-open {
+  overflow: hidden; /* menu mở thì trang phía sau không cuộn */
+}
+
+main {
+  position: relative;
+}
+
+section {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--aether);
+  outline-offset: 3px;
+}
+
+/* ======================= LƯỚI 8 CỘT =======================
+   Mọi phần có class .grid xếp nội dung theo 8 cột. Mỗi phần tử chọn cột bằng grid-column. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  column-gap: var(--gutter);
+  padding-left: var(--margin);
+  padding-right: var(--margin);
+}
+
+/* ======================= HIỆU ỨNG HIỆN RA =======================
+   Khi cuộn tới, site.js thêm class is-visible. --d là độ trễ (đặt trong HTML) để các phần tử
+   trong cùng 1 phần hiện lần lượt chứ không cùng lúc. */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s ease var(--d, 0ms),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Ảnh: lộ dần từ trên xuống như kéo rèm.
+   Hiệu ứng che (clip-path) đặt lên ảnh bên trong, KHÔNG đặt lên khung .reveal-wipe:
+   IntersectionObserver coi phần tử bị che kín là "không nhìn thấy", nên nếu che chính khung
+   thì nó sẽ không bao giờ được báo là đã cuộn tới và ảnh không hiện. */
+.reveal-wipe {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-wipe img {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.2s cubic-bezier(0.7, 0, 0.2, 1) var(--d, 0ms);
+}
+
+.reveal-wipe.is-visible img {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Logo SDG: phóng nhẹ từ nhỏ ra */
+.reveal-scale {
+  transform: scale(0.9);
+  transform-origin: left bottom;
+}
+
+/* Tiêu đề trang mở đầu: chữ trượt lên từ dưới khung che khi vừa mở trang */
+.hero h1 {
+  overflow: hidden;
+  padding-bottom: 0.08em; /* không cắt chân chữ y */
+}
+
+.hero-line {
+  display: inline-block;
+  transform: translateY(105%);
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s;
+}
+
+.is-loaded .hero-line {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .reveal-wipe img,
+  .hero-line,
+  .menu-list li,
+  .menu-credit {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    transition: none;
+  }
+}
+
+/* ======================= THANH TRÊN CÙNG ======================= */
+.site-header {
+  position: fixed;
+  z-index: 150; /* nằm trên cả menu, để nút menu vừa là 3 gạch vừa là dấu X */
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-h);
+  padding: 0 var(--corner);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none; /* chỉ logo và nút menu nhận chuột */
+}
+
+.logo {
+  pointer-events: auto;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 2.6vw, 2.4rem);
+  line-height: 1;
+  letter-spacing: 0.005em;
+  color: var(--ivory);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+/* Nút menu: 3 gạch mảnh 2px. Khi mở menu, gạch trên và gạch dưới trượt vào giữa rồi xoay chéo
+   thành dấu X, gạch giữa thu lại và mờ đi. Đóng menu thì chạy ngược lại. */
+.menu-toggle {
+  pointer-events: auto;
+  position: relative;
+  width: 2.6rem;
+  height: 2.6rem;
+  margin-right: -0.3rem; /* bù khoảng trống trong nút để gạch sát góc như logo */
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1.9rem;
+  height: 2px;
+  margin: -1px 0 0 -0.95rem;
+  border-radius: 2px;
+  background: var(--ivory);
+  transition:
+    transform 0.4s cubic-bezier(0.7, 0, 0.2, 1),
+    opacity 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.menu-toggle span:nth-child(1) {
+  transform: translateY(-8px);
+}
+
+.menu-toggle span:nth-child(3) {
+  transform: translateY(8px);
+}
+
+.menu-open .menu-toggle span:nth-child(1) {
+  transform: translateY(0) rotate(45deg);
+}
+
+.menu-open .menu-toggle span:nth-child(2) {
+  transform: scaleX(0);
+  opacity: 0;
+}
+
+.menu-open .menu-toggle span:nth-child(3) {
+  transform: translateY(0) rotate(-45deg);
+}
+
+/* Ở đầu trang, nút menu nằm trên quầng trắng → chuyển sang đen (site.js thêm class is-dark).
+   Khi menu đang mở (nền đen) thì luôn là màu ngà. */
+.menu-toggle.is-dark span {
+  background: var(--black);
+}
+
+.menu-open .menu-toggle span {
+  background: var(--ivory);
+}
+
+.site-header .logo.is-dark {
+  color: var(--black);
+}
+
+.menu-open .site-header .logo {
+  color: var(--ivory);
+}
+
+/* ======================= MENU TOÀN MÀN HÌNH ======================= */
+.menu {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  background: var(--black);
+  /* Ẩn bằng độ mờ (không dùng display:none) để có hiệu ứng mờ dần khi mở/đóng */
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.4s ease,
+    visibility 0s linear 0.4s;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-items: center;
+  padding: var(--header-h) var(--margin);
+}
+
+.menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.4s ease;
+}
+
+.menu-credit {
+  grid-column: 2 / span 2;
+  font-family: var(--font-serif);
+  font-size: var(--text-xs);
+  line-height: 1.35;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.menu.is-open .menu-credit {
+  opacity: 1;
+  transition-delay: 0.45s;
+}
+
+/* Các mục menu trượt lên lần lượt (--i là thứ tự của mục, đặt trong HTML) */
+.menu-list li {
+  opacity: 0;
+  transform: translateY(0.6em);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.menu.is-open .menu-list li {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.5s ease calc(0.12s + var(--i) * 0.05s),
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) calc(0.12s + var(--i) * 0.05s);
+}
+
+.menu-credit p {
+  margin: 0 0 1em;
+}
+
+.menu-list {
+  grid-column: 5 / span 4;
+  list-style: none;
+  margin: 0;
+  padding: 0 4vw 0 0;
+  text-align: right;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.3rem, 5.4vw, 4.6rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+
+.menu-list a {
+  text-decoration: none;
+  color: var(--ivory);
+  transition: color 0.15s ease;
+}
+
+/* Mục đang xem và mục đang rê chuột: cam */
+.menu-list a.is-current,
+.menu-list a:hover,
+.menu-list a:focus-visible {
+  color: var(--orange);
+}
+
+/* Mục chưa có: xám, không bấm được */
+.menu-list .is-disabled {
+  color: var(--grey);
+  cursor: default;
+}
+
+/* ======================= 1. TRANG MỞ ĐẦU =======================
+   Nền là ảnh gradient (images/hero-gradient.webp) dựng lại từ artboard thiết kế: lấy màu của artboard,
+   bỏ chữ, thu nhỏ rồi phóng to mượt và thêm hạt nhiễu rất nhẹ để không bị vệt màu.
+   Tím than góc trái → trắng ngà phía trên → xanh cobalt ở giữa → cam bên phải → đen ở đáy. */
+.hero {
+  display: flex;
+  align-items: flex-end;
+  padding: 0 var(--margin) clamp(3rem, 9vh, 6rem);
+  background: var(--black) url("images/hero-gradient.webp") center / cover no-repeat;
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3.2rem, 11vw, 10rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  color: var(--ivory);
+}
+
+/* ======================= 2. ABSTRACT + SDG 13 =======================
+   Nền: đen ở nửa trên, từ khoảng giữa chuyển dần sang xanh cobalt, đậm nhất ngay dưới logo SDG
+   (màu lấy từ artboard). Phần nhạt dần về đen nằm ở .blue-band ngay sau.
+   Cột:  1   2   3   4 | 5   6   7   8
+   chữ:      [2–3]     | ảnh + câu nói [5–8]
+   SDG: [1–2] chú thích [3]   chú thích câu nói [5] */
+.abstract {
+  /* Nội dung quyết định chiều cao: tránh hàng trống co giãn quá lớn trên iPad. */
+  grid-template-rows: auto auto clamp(0.5rem, 2vh, 1.5rem) auto;
+  align-content: start;
+  min-height: 0;
+  padding-top: clamp(7rem, 15vh, 11rem);
+  padding-bottom: clamp(2rem, 6vh, 3.6rem);
+  background: linear-gradient(
+    180deg,
+    #020202 0%,
+    #020203 30%,
+    #020308 45%,
+    #030a1a 58%,
+    #05163f 72%,
+    #082a7a 86%,
+    #0b3592 94%,
+    #0d39a4 100%
+  );
+  /* trình duyệt mới: trộn màu trong không gian OKLab cho chuyển màu đều mắt hơn */
+  background: linear-gradient(
+    in oklab 180deg,
+    #020202 0%,
+    #020203 30%,
+    #020308 45%,
+    #030a1a 58%,
+    #05163f 72%,
+    #082a7a 86%,
+    #0b3592 94%,
+    #0d39a4 100%
+  );
+}
+
+/* Dải xanh nối abstract với phần food, co theo màn hình để không tạo khoảng trống dài. */
+.blue-band {
+  height: clamp(4rem, 12vh, 8rem);
+  background: linear-gradient(
+    180deg,
+    #0d39a4 0%,
+    #0b318e 14%,
+    #082572 32%,
+    #061a50 52%,
+    #040f30 72%,
+    #030818 88%,
+    #020202 100%
+  );
+  background: linear-gradient(
+    in oklab 180deg,
+    #0d39a4 0%,
+    #0b318e 14%,
+    #082572 32%,
+    #061a50 52%,
+    #040f30 72%,
+    #030818 88%,
+    #020202 100%
+  );
+}
+
+.abstract-text {
+  grid-column: 2 / span 2;
+  grid-row: 1 / span 2;
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  line-height: 1.45;
+}
+
+.abstract-text p + p {
+  margin-top: 1em;
+}
+
+.abstract-photo {
+  grid-column: 5 / span 4;
+  grid-row: 1;
+}
+
+.abstract-photo img {
+  width: 100%;
+}
+
+.abstract-quote {
+  grid-column: 5 / span 4;
+  grid-row: 2;
+  margin: 1.2rem 0 0;
+  font-family: var(--font-display); /* Neue Haas, nét mảnh */
+  font-weight: 300;
+  font-size: var(--text-lead);
+  line-height: 1.25;
+}
+
+.abstract-sdg {
+  grid-column: 1;
+  grid-row: 4;
+  align-self: end;
+  width: 100%;
+}
+
+/* Chú thích nhỏ: cùng 1 đường đáy với logo SDG */
+.caption {
+  grid-row: 4;
+  align-self: end;
+  font-family: var(--font-serif);
+  font-size: var(--text-xs);
+}
+
+.caption-sdg {
+  grid-column: 2;
+}
+
+.caption-quote {
+  grid-column: 5 / span 2;
+}
+
+/* ======================= 3a. THÔNG TIN TRƯỚC TRÒ CHƠI =======================
+   Phần này chia 3 cột bằng nhau thay vì 8 cột, vì "100 times" quá rộng để nằm gọn trong 2 cột.
+   Tiêu đề rộng 3/4 trang (bằng 6 trên 8 cột), 3 con số mỗi số 1 cột.
+   Con số đầu màu cam (điểm nhấn duy nhất của phần này). */
+.plate {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  min-height: 120vh; /* cho phần này dài hơn màn hình một chút */
+  align-content: center;
+  padding-top: clamp(3rem, 7vh, 5rem);
+  padding-bottom: 14vh;
+}
+
+.plate-title {
+  grid-column: 1 / -1;
+  max-width: 75%;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500; /* mảnh hơn Bold, bằng với "About Us" */
+  font-size: var(--text-h2);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  -webkit-text-stroke: var(--medium-stroke); /* xem ghi chú --medium-stroke */
+  text-wrap: balance; /* chia các dòng dài gần bằng nhau */
+}
+
+.stat {
+  grid-row: 2;
+  margin-top: clamp(5rem, 17vh, 11rem); /* khoảng cách tiêu đề → con số */
+}
+
+.stat:nth-of-type(1) {
+  grid-column: 1;
+}
+
+.stat:nth-of-type(2) {
+  grid-column: 2;
+}
+
+.stat:nth-of-type(3) {
+  grid-column: 3;
+}
+
+/* Số to */
+.stat-number {
+  display: flex;
+  align-items: flex-start;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-number);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Chữ "times" sau số 100: nhỏ hơn, nằm trên cùng đường chân chữ với con số,
+   đọc liền với chú thích bên dưới: "100 times more greenhouse gas…" */
+.stat-unit {
+  align-self: flex-end;
+  margin-left: 0.18em;
+  margin-bottom: 0.08em;
+  font-size: 0.32em;
+  letter-spacing: 0;
+}
+
+/* Con số đầu tiên: màu cam */
+.stat-accent .stat-number {
+  color: var(--orange);
+}
+
+/* Nút nguồn ↗ nhỏ, tròn, màu ngà, nằm ở góc trên con số */
+.stat-source {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0.35em 0 0 0.35rem;
+  border-radius: 50%;
+  background: var(--ivory);
+  color: var(--black);
+  display: grid;
+  place-items: center;
+  transition: background-color 0.2s ease;
+}
+
+.stat-source:hover {
+  background: var(--orange);
+}
+
+.stat-source svg {
+  width: 0.8rem;
+  height: 0.8rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.stat-label {
+  max-width: 18rem;
+  margin-top: 1rem;
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  line-height: 1.4;
+}
+
+/* ======================= 3. FOOD (TRÒ CHƠI) =======================
+   Chừa 1 dải bằng thanh trên cùng để logo và nút menu không đè lên nút của trò chơi.
+   Nền trò chơi trong suốt khi nằm trong trang này (xem game.html), nên dải đen và quầng màu
+   của trang chạy liền qua trò chơi. */
+.food {
+  padding-top: var(--header-h);
+  height: 100vh;
+  height: 100svh;
+}
+
+.food iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ======================= 4 + 5. NỀN CHUNG CỦA TAKE ACTION VÀ ABOUT US =======================
+   Ảnh gradient (images/closing-gradient.webp) dựng từ artboard take action: xanh cobalt sát mép trái,
+   tím ở góc dưới trái, cam toả ra ở giữa đáy. Nửa dưới ảnh là phần phản chiếu cho About Us, nên quầng
+   màu đậm nhất ngay ranh giới 2 phần rồi nhạt dần, giống bản thiết kế. Bám mép trái để khi màn hình hẹp
+   (điện thoại) chỉ cắt bớt phần đen bên phải. */
+.closing {
+  background: var(--black) url("images/closing-gradient.webp") left center / cover no-repeat;
+}
+
+/* ======================= 4. TAKE ACTION =======================
+   Chữ ở cột 4–7 */
+.take-action {
+  align-items: center;
+  min-height: 85vh;
+  min-height: 85svh;
+  padding-top: var(--header-h);
+  padding-bottom: var(--header-h);
+}
+
+.cta-text {
+  grid-column: 4 / span 4;
+  font-family: var(--font-display); /* Neue Haas, nét mảnh */
+  font-weight: 300;
+  font-size: var(--text-lead);
+  line-height: 1.25;
+}
+
+/* Câu kêu gọi hành động: tô cam và đậm hơn phần còn lại */
+.cta-accent {
+  font-weight: 700;
+  color: var(--orange);
+}
+
+/* ======================= 5. ABOUT US =======================
+   Tiêu đề lớn, thông tin nhóm bên trái, thành viên bên phải. */
+.about {
+  grid-template-rows: auto 1fr;
+  align-content: start;
+  min-height: 80vh;
+  min-height: 80svh;
+  padding-top: calc(var(--header-h) + 4vh);
+  padding-bottom: 10vh;
+}
+
+.about h2 {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-bottom: clamp(1.5rem, 3vw, 3rem);
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(3.1rem, 8.8vw, 8.8rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+}
+
+.about-group,
+.about-course {
+  grid-row: 2;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  font-family: var(--font-serif);
+  font-size: var(--text-xs);
+  line-height: 1.3;
+}
+
+.about-group {
+  grid-column: 1;
+}
+
+.about-course {
+  grid-column: 2 / span 2;
+}
+
+.team {
+  grid-column: 5 / span 4;
+  grid-row: 2;
+  align-self: start;
+  list-style: none;
+  margin: clamp(1.5rem, 3vw, 2.5rem) 0 0;
+  padding: 0;
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 1.25vw, 1.2rem);
+}
+
+.team li {
+  display: grid;
+  grid-template-columns: 3em minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.7rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgba(244, 241, 236, 0.35);
+}
+
+.team .num {
+  font-size: 0.7em;
+  opacity: 0.7;
+}
+
+.team-id {
+  font-size: 0.72em;
+  opacity: 0.7;
+}
+
+/* ======================= ĐIỆN THOẠI: LƯỚI 4 CỘT ======================= */
+@media (max-width: 760px) {
+  :root {
+    --columns: 4;
+  }
+
+  /* Màn dọc: dời nền trang mở đầu sang phải để thấy cả quầng trắng và quầng cam */
+  .hero {
+    background-position: 68% center;
+  }
+
+  .menu {
+    align-content: center;
+    row-gap: 2.5rem;
+  }
+
+  .menu-list {
+    grid-column: 1 / -1;
+    padding-right: 0;
+  }
+
+  .menu-credit {
+    grid-column: 1 / span 3;
+    grid-row: 2;
+  }
+
+  .abstract {
+    grid-template-rows: none;
+    row-gap: 1.5rem;
+    padding-top: clamp(5rem, 12vh, 7rem);
+  }
+
+  .abstract-text,
+  .abstract-photo,
+  .abstract-quote {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  /* Thứ tự trên điện thoại: chữ → ảnh → câu nói → tên DiCaprio → logo SDG → chú thích SDG */
+  .abstract-text {
+    order: 1;
+  }
+  .abstract-photo {
+    order: 2;
+  }
+  .abstract-quote {
+    order: 3;
+  }
+  .caption-quote {
+    order: 4;
+  }
+  .abstract-sdg {
+    order: 5;
+  }
+  .caption-sdg {
+    order: 6;
+  }
+
+  .abstract-quote {
+    margin-top: 0;
+  }
+
+  .caption-quote {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    margin-top: -0.6rem;
+  }
+
+  .abstract-sdg {
+    grid-column: 1 / span 2;
+    grid-row: auto;
+    margin-top: 2rem;
+  }
+
+  .caption-sdg {
+    grid-column: 3 / span 2;
+    grid-row: auto;
+  }
+
+  .plate {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .plate-title {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+
+  .stat:nth-of-type(1),
+  .stat:nth-of-type(2),
+  .stat:nth-of-type(3) {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    margin-top: 2.6rem;
+  }
+
+  .cta-text {
+    grid-column: 1 / -1;
+  }
+
+  .take-action {
+    align-items: end;
+    padding-bottom: 18vh;
+  }
+
+  .about h2 {
+    grid-column: 1 / -1;
+  }
+
+  .about {
+    grid-template-rows: auto auto auto;
+  }
+
+  .about-group {
+    grid-column: 1 / span 2;
+  }
+
+  .about-course {
+    grid-column: 3 / span 2;
+  }
+
+  .team {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin-top: 3rem;
+  }
+
+  .team li {
+    grid-template-columns: 2.5em minmax(0, 1fr) auto;
+    gap: 0.35rem;
+  }
+}
+
+/* ======================= NÚT ÂM THANH (góc dưới bên phải) ======================= */
+.sound-toggle {
+  position: fixed;
+  z-index: 150;
+  right: var(--corner);
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--ivory);
+  border-radius: 99px;
+  background: rgba(2, 2, 2, 0.65); /* nền tối để đọc được cả trên vùng sáng */
+  color: var(--ivory);
+  font: 500 0.85rem var(--font-display);
+  cursor: pointer;
+}

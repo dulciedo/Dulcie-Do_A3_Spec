@@ -1,0 +1,27 @@
+/* Khu vực waste riêng để hai trò chơi không ảnh hưởng code của nhau. */
+.waste-section {
+  height: 100vh;
+  height: 100svh;
+  padding-top: var(--header-h);
+  position: relative;
+  background: var(--black);
+}
+.waste-section iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.waste-continue {
+  position: absolute;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  right: var(--corner);
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--ivory);
+  border-radius: 99px;
+  color: var(--ivory);
+  background: rgba(2, 2, 2, 0.8);
+  font: 500 0.85rem var(--font-display);
+  text-decoration: none;
+}
+body.viewing-waste .sound-toggle { visibility: hidden; }
