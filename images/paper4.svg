@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 1350">
+  <defs>
+    <linearGradient id="linear-gradient" x1="-3222.54" y1="390.45" x2="-2894.877" y2="304.558" gradientTransform="translate(-2338.543 1135.325) rotate(-179.799)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0d39a4"/>
+      <stop offset=".299" stop-color="#87435c"/>
+      <stop offset=".52" stop-color="#db4b2a"/>
+      <stop offset=".62" stop-color="#fd4e17"/>
+      <stop offset=".743" stop-color="#fa8058"/>
+      <stop offset="1" stop-color="#f4f1ec"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-2" x1="-3021.322" y1="643.534" x2="-2632.19" y2="135.411" gradientTransform="translate(-2338.543 1135.325) rotate(-179.799)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fd4e17"/>
+      <stop offset=".138" stop-color="#fc5f2d"/>
+      <stop offset=".429" stop-color="#f98c69"/>
+      <stop offset=".845" stop-color="#f5d4c7"/>
+      <stop offset="1" stop-color="#f4f1ec"/>
+    </linearGradient>
+  </defs>
+  <polygon points="429.902 348.46 404.789 374.194 267.551 384.937 632.577 450.455 796.66 396.679 429.902 348.46" fill="#020202"/>
+  <path d="M605.983,441.263c-12.76-54.342-16.207-99.966-16.909-131.823-1.108-50.284-1.35-77.088,15.162-103.51,16.474-26.359,51.076-54.662,85.107-45.348,35.322,9.666,50.236,54.437,52.592,61.509,13.232,39.721-1.26,64.291-7.591,147.962-2.265,29.938-2.503,54.445-2.377,69.992" fill="none" stroke="#fd4e17" stroke-miterlimit="10" stroke-width="3"/>
+  <path d="M417.78,446.877c-8.604-45.835-13.936-75.732-12.533-130.402,2.604-44.313,13.281-64.899,30.611-87.098.107-.137.217-.271.326-.407,4.137-5.128,30.616-37.949,67.998-33.601,13.419,1.561,25.678,8.22,36.789,17.142,19.448,15.617,34.291,40.678,28.579,86.478-10.18,64.889-8.061,122.362.341,176.045" fill="none" stroke="#fd4e17" stroke-miterlimit="10" stroke-width="3"/>
+  <polygon points="812.449 1124.898 796.66 396.679 685.25 410.835 631.383 438.631 642.304 1216.043 812.449 1124.898" fill="url(#linear-gradient)"/>
+  <path d="M632.526,441.056c.956,199.53,8.978,338.78,10.39,537.023.121,17.043-5.707,57.691.625,73.248,7.528,18.495,22.856,71.501,22.718,102.103-.19,42.158-19.286,55.616-24.891,62.616-123.511-46.989-248.942-79.541-372.452-126.53l-.042-21.376c-.016-8.365,2.585-16.26,6.032-23.722,7.823-16.94,13.271-31.007,11.383-58.99-2.743-10.649-3.38-18.248-9.758-30.593-5.78-11.187-7.937-31.705-7.962-44.57l-1.018-525.328,364.975,56.119Z" fill="url(#linear-gradient-2)"/>
+</svg>

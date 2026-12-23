@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 1350">
+  <defs>
+    <radialGradient id="radial-gradient" cx="590.962" cy="692.32" fx="590.962" fy="692.32" r="539.934" gradientTransform="translate(845.936 -30.965) rotate(75.142) scale(1.025 .708) skewX(.531)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f4f1ec"/>
+      <stop offset=".009" stop-color="#f4ebe4"/>
+      <stop offset=".087" stop-color="#f6bca6"/>
+      <stop offset=".161" stop-color="#f99473"/>
+      <stop offset=".231" stop-color="#fa764b"/>
+      <stop offset=".294" stop-color="#fc602e"/>
+      <stop offset=".349" stop-color="#fc521d"/>
+      <stop offset=".389" stop-color="#fd4e17"/>
+      <stop offset=".504" stop-color="#fa4d17"/>
+      <stop offset=".586" stop-color="#f04a1a"/>
+      <stop offset=".659" stop-color="#e0461e"/>
+      <stop offset=".726" stop-color="#ca4024"/>
+      <stop offset=".789" stop-color="#ad392c"/>
+      <stop offset=".849" stop-color="#8a2f35"/>
+      <stop offset=".907" stop-color="#602440"/>
+      <stop offset=".961" stop-color="#30184d"/>
+      <stop offset="1" stop-color="#0a0e58"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-2" cx="627.604" cy="730.363" fx="627.604" fy="730.363" r="325.92" gradientTransform="translate(-17.275 1353.329) rotate(-88.196) scale(1.027 .768) skewX(-.073)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fd4e17"/>
+      <stop offset=".106" stop-color="#f74c18"/>
+      <stop offset=".233" stop-color="#e9481c"/>
+      <stop offset=".371" stop-color="#d14222"/>
+      <stop offset=".517" stop-color="#af392b"/>
+      <stop offset=".668" stop-color="#832e37"/>
+      <stop offset=".825" stop-color="#4e2045"/>
+      <stop offset=".983" stop-color="#110f56"/>
+      <stop offset="1" stop-color="#0a0e58"/>
+    </radialGradient>
+  </defs>
+  <path d="M543.403,188.583c-103.24-1.694-194.036,91.065-241.926,149.892-33.463,41.105-88.874,130.025-114.317,230.532-15.957,63.036-50.083,261.497,40.625,432.129,25.69,48.327,130.714,181.084,298.882,183.995,156.078,2.702,250.695-79.015,305.142-144.588,86.663-104.373,96.959-337.789,62.029-472.832-27.095-104.752-69.028-181.125-101.124-227.732-44.311-64.344-136.201-149.542-249.312-151.397Z" fill="url(#radial-gradient)"/>
+  <polygon points="531.631 454.998 483.506 410.98 449.628 394.137 440.784 422.408 447.925 466.747 356.337 514.496 370.814 536.089 359.689 588.722 368.176 600.271 342.517 632.706 346.582 720.712 369.481 755.479 301.849 718.774 300.177 759.465 334.284 770.727 332.392 816.771 313.065 850.877 321.685 890.388 339.578 891.163 372.804 986.174 439.737 1008.72 448.872 1035.673 474.033 1046.548 506.116 1075.893 493.949 1029.24 554.293 994.037 654.914 1006.861 659.871 1042.02 680.493 1038.72 698.976 1056.294 735.737 1034.124 714.206 966.099 740.783 911.341 710.116 816.363 745.771 789.952 792.831 797.582 837.368 741.976 820.923 643.649 767.874 625.975 774.346 561.959 757.697 499.736 651.927 425.266 642.292 441.622 565.492 441.09 531.631 454.998" fill="url(#radial-gradient-2)"/>
+</svg>

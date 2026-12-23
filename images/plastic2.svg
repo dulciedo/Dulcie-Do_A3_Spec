@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 1350">
+  <defs>
+    <radialGradient id="radial-gradient" cx="563.519" cy="117.511" fx="563.519" fy="117.511" r="976.12" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fd4e17"/>
+      <stop offset=".503" stop-color="#f4f1ec"/>
+      <stop offset=".579" stop-color="#eeeeeb"/>
+      <stop offset=".679" stop-color="#dde7ea"/>
+      <stop offset=".794" stop-color="#c1dce8"/>
+      <stop offset=".918" stop-color="#9bcce5"/>
+      <stop offset="1" stop-color="#7ec0e3"/>
+    </radialGradient>
+  </defs>
+  <path d="M319.918,178.513c195.613-30.501,261.902-30.908,436.368,0,25.214,192.767-23.1,551.207-58.607,812.899-9.785,7.853-21.233,23.469-19.727,36.943,1.267,11.334,7.22,18.133,14.139,26.572,35.954,43.849,20.136,129.588-45.925,150.128-64.527,20.063-152.434,12.96-198.49,4.046-63.035-12.2-98.884-98.069-58.532-158.043,7.003-10.409,19.404-18.388,19.012-30.125-.441-13.184-7.854-25.632-17.385-32.233-25.523-265.408-105.963-538.796-70.853-810.187Z" fill="url(#radial-gradient)"/>
+</svg>
