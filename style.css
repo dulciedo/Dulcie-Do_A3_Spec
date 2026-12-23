@@ -1,0 +1,25 @@
+/* Reckless Standard S trial: chỉ dùng để thử nội bộ, cần giấy phép trước khi chia sẻ hoặc đăng web. */
+@font-face {
+  font-family: "Reckless";
+  src: url("fonts/RecklessStandardS-TRIAL-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Reckless";
+  src: url("fonts/RecklessStandardS-TRIAL-RegularItalic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+canvas {
+  display: block;
+}
