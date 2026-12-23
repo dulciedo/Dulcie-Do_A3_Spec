@@ -2382,7 +2382,7 @@ function pressStage3() {
       it.detach();
       it.clicks = 1;
       clicked = true;
-      playSound("explore", volume.cut);
+      playSound("explore2", volume.cut);
       if (it.slot.left > 0) {
         it.slot.left--;
         it.slot.next = frameCount + rope.delay; // schedule the next item
